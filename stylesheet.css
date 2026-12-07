@@ -46,8 +46,10 @@
      (Homepage-only accents: award badges #d40000 / #c64848, Miscellanea boxes.)
 
    Typography:
-     Homepage (index.html): 32px title, 22px h2, 14px body (normal ~1.2 leading),
-                            13px footer.
+     Homepage (index.html): Desktop body fits the robotics timeline (16-18px);
+                            title +20px, h2 +8px, footer -2px relative to body.
+                            Mobile <= 640px: 28px title, 22px h2, 14px body,
+                            13px footer (normal ~1.2 leading).
      Papers (paper.css):    32px title, 22px h2, 18px h3/abstract, 15px regular
                             text (prose, authors, emails, affiliations, venue,
                             top nav, TOC, eq numbers; 14px on mobile <= 640px),
@@ -159,6 +161,9 @@
 }
 
 :root {
+  --desktop-font-min: 16px;
+  --desktop-font-max: 18px;
+  --desktop-font-size: var(--desktop-font-max);
   --bg: #ffffff;
   --bg-code: #f7f7f5;
   --border: #e4e4e0;
@@ -211,7 +216,7 @@ h2 {
 
 .page {
   width: 100%;
-  max-width: 816px;
+  max-width: 1000px;
   margin: 0 auto;
   padding: 8px;
 }
@@ -252,8 +257,158 @@ h2 {
 }
 
 .bio-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 8px;
   text-align: center;
   color: var(--text-muted);
+}
+
+.social-links,
+.project-links,
+.social-account {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  vertical-align: middle;
+}
+
+.project-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 6px;
+}
+
+.project-date {
+  white-space: nowrap;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  color: var(--social-color, var(--accent));
+}
+
+.social-link--github {
+  --social-color: #181717;
+}
+
+.social-link--bilibili {
+  --social-color: #00aeec;
+}
+
+.social-link--xiaohongshu {
+  --social-color: #ff2442;
+}
+
+.social-link:hover,
+.social-link:focus {
+  color: var(--social-color, var(--accent));
+  background-color: var(--bg-code);
+}
+
+.social-account .social-icon {
+  color: #07c160;
+}
+
+.social-account {
+  min-height: 28px;
+  padding: 2px 4px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.social-account:hover {
+  background-color: var(--bg-code);
+}
+
+.social-link:focus-visible,
+.social-account:focus-visible,
+.wechat-dialog-close:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.wechat-dialog {
+  width: min(380px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: 0 12px 48px #0003;
+}
+
+.wechat-dialog::backdrop {
+  background: #0008;
+}
+
+html:has(.wechat-dialog[open]) {
+  overflow: hidden;
+}
+
+.wechat-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.wechat-dialog-header h2 {
+  font-size: 20px;
+}
+
+.wechat-dialog-close {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: var(--bg-code);
+  color: var(--text);
+  font: inherit;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.wechat-dialog img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100dvh - 114px);
+  object-fit: contain;
+}
+
+.social-icon {
+  display: block;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.social-link-wordmark {
+  width: 36px;
+}
+
+.social-link-wordmark .social-icon {
+  width: 32px;
+  height: 32px;
 }
 
 .section-header {
@@ -387,8 +542,25 @@ h2 {
 }
 
 @media (min-width: 641px) {
-  .bio {
-    align-items: flex-end;
+  body {
+    font-size: clamp(var(--desktop-font-min), var(--desktop-font-size), var(--desktop-font-max));
+  }
+
+  h2 {
+    font-size: calc(var(--desktop-font-size) + 8px);
+  }
+
+  .name {
+    padding-top: 0;
+    font-size: calc(var(--desktop-font-size) + 20px);
+  }
+
+  .site-footer {
+    font-size: calc(var(--desktop-font-size) - 2px);
+  }
+
+  .bio-text {
+    padding: 16px;
   }
 
   .bio-text > p:last-child {
